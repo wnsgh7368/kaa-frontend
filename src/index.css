@@ -1,0 +1,85 @@
+/* Fonts - 모든 @import는 맨 위에 있어야 함 */
+@import "pretendard/dist/web/variable/pretendardvariable.css";
+@import "tailwindcss";
+
+/* 
+  Frutiger 폰트를 사용하려면:
+  1. 정상적인 폰트 파일을 public/fonts/ 폴더에 넣고
+  2. 아래 주석을 해제하세요
+  
+@font-face {
+  font-family: 'Frutiger';
+  src: url('/fonts/Frutiger.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Frutiger';
+  src: url('/fonts/Frutiger-Bold.woff2') format('woff2');
+  font-weight: bold;
+  font-style: normal;
+}
+*/
+
+@theme {
+  --color-main: var(--color-main);
+  --color-point: var(--color-point);
+  --color-sub: var(--color-sub);
+
+  --animate-fade-in-up: fadeInUp 0.8s ease-out forwards;
+  --font-sans: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", "Helvetica Neue", Arial,
+    sans-serif;
+}
+
+:root {
+  /* Dark Mode (Default) */
+  --color-main: #05141f;
+  /* Midnight Black */
+  --color-point: #ffffff;
+  /* Polar White */
+  --color-sub: #1a1a1a;
+  /* Dark Gray for cards */
+
+  background-color: var(--color-main);
+  color: var(--color-point);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--font-sans);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom Utilities */
+@utility delay-200 {
+  animation-delay: 200ms;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 물결 애니메이션 */
+@keyframes wave {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-wave {
+  animation: wave 1s ease-in-out infinite;
+}
